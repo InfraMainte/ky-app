@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KY活動表</title>
+<meta name="apple-mobile-web-app-title" content="KY活動表">
+<link rel="apple-touch-icon" href="ky-icon.png">
+<link rel="icon" type="image/png" href="ky-icon.png">
+<style>
+  body{margin:0; font-family:-apple-system,"Hiragino Sans",sans-serif; background:#f2f5f8; color:#084887;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; gap:16px}
+  img{width:96px; height:96px; border-radius:20px}
+  a{font-size:17px; font-weight:700; color:#fff; background:#0b5cab; padding:14px 28px; border-radius:10px; text-decoration:none}
+  p{margin:0; font-size:13px; color:#5b6572}
+</style>
+</head>
+<body>
+  <img src="ky-icon.png" alt="">
+  <a id="go" href="https://script.google.com/macros/s/AKfycbyy0rdwwa-qKSyib3SRKqLIeJczxVp_zX4tXtEQyo9f9Ek8lqDyptXodzvBiyGPA441Ng/exec">KY活動表を開く</a>
+  <p>自動で開かないときは上のボタンを押してください</p>
+<script>
+  // ホーム画面のアイコンから開いたときは、そのまま入力画面へ移動する
+  // （?stay を付けて開くと移動しない：ホーム画面に追加するとき用）
+  if (location.search.indexOf('stay') < 0) {
+    location.replace(document.getElementById('go').href);
+  } else {
+    // ホーム画面に登録される URL から ?stay を外しておく
+    history.replaceState(null, '', location.pathname);
+  }
+</script>
+</body>
+</html>
